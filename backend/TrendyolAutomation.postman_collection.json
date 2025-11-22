@@ -1,0 +1,53 @@
+{
+  "info": {
+    "name": "Trendyol Automation API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "url": {"raw": "{{API_URL}}/api/auth/login", "host": ["{{API_URL}}"], "path": ["api","auth","login"]},
+        "body": {"mode": "raw", "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"admin123\"\n}"}
+      }
+    },
+    {
+      "name": "Get Pending Orders",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+        "url": {"raw": "{{API_URL}}/api/orders/pending", "host": ["{{API_URL}}"], "path": ["api","orders","pending"]}
+      }
+    },
+    {
+      "name": "Approve Order",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Authorization", "value": "Bearer {{TOKEN}}"}],
+        "url": {"raw": "{{API_URL}}/api/orders/approve/1", "host": ["{{API_URL}}"], "path": ["api","orders","approve","1"]}
+      }
+    },
+    {
+      "name": "Webhook (sample)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "url": {"raw": "{{API_URL}}/webhook/trendyol", "host": ["{{API_URL}}"], "path": ["webhook","trendyol"]},
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderNumber\": \"TY123456\",\n  \"orderDate\": \"2025-01-01T10:00:00.000Z\",\n  \"customerFirstName\": \"Test\",\n  \"customerLastName\": \"Customer\",\n  \"customerEmail\": \"test@example.com\",\n  \"totalPrice\": 149.9,\n  \"currencyCode\": \"TRY\",\n  \"lines\": [{\n    \"productName\": \"Test Ürün\",\n    \"quantity\": 1,\n    \"productCode\": \"TEST001\",\n    \"barcode\": \"1234567890123\",\n    \"price\": 149.9,\n    \"currencyCode\": \"TRY\"\n  }]\n}"
+        }
+      }
+    }
+  ],
+  "variable": [
+    {"key": "API_URL", "value": "http://localhost:3000"},
+    {"key": "TOKEN", "value": ""}
+  ]
+}

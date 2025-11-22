@@ -1,0 +1,27 @@
+{
+  "name": "trendyol-order-automation",
+  "version": "1.0.0",
+  "description": "Trendyol Order Automation System with Real-time Processing",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run backend:dev\" \"npm run frontend:dev\"",
+    "backend:dev": "cd backend && npm run dev",
+    "frontend:dev": "cd frontend && npm run dev",
+    "backend:start": "cd backend && npm start",
+    "frontend:build": "cd frontend && npm run build",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "setup": "npm run install:all"
+  },
+  "keywords": [
+    "trendyol",
+    "orders",
+    "automation",
+    "printing",
+    "real-time"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

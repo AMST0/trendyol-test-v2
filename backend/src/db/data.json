@@ -1,0 +1,24 @@
+{
+  "orders": [],
+  "users": [
+    {
+      "id": 1,
+      "name": "Admin",
+      "email": "admin@example.com",
+      "passwordHash": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "role": "admin",
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    }
+  ],
+  "logs": [],
+  "settings": {
+    "pollingInterval": 10000,
+    "enablePolling": true,
+    "enableWebhook": true,
+    "autoPrintLabels": true,
+    "printerSettings": {
+      "defaultPrinter": "",
+      "labelFormat": "ZPL"
+    }
+  }
+}
